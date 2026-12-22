@@ -6,5 +6,8 @@
   "time_limit_sec": 600,
   "max_tool_calls": 60,
   "language": "Luau",
-  "evaluation": "static_plus_luau_runtime"
+  "evaluation": "static_plus_luau_runtime",
+  "target_module": "project/src/ReplicatedStorage/CodeBench/CooldownService.lua",
+  "public_test": "tests/PublicTests.lua",
+  "expected_public_tests": 7
 }

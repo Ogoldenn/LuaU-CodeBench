@@ -1,12 +1,18 @@
 -- Public tests for T01. Standalone Luau CLI; no Roblox globals.
 local CooldownService = require("../project/src/ReplicatedStorage/CodeBench/CooldownService")
 
+local passed = 0
+local failed = 0
+
 local function test(name: string, fn: () -> ())
     local ok, err = pcall(fn)
-    if not ok then
-        error("[FAIL] " .. name .. ": " .. tostring(err), 0)
+    if ok then
+        passed += 1
+        print("[PASS] " .. name)
+    else
+        failed += 1
+        print("[FAIL] " .. name .. ": " .. tostring(err))
     end
-    print("[PASS] " .. name)
 end
 
 test("starts and reports remaining", function()
@@ -75,4 +81,8 @@ test("non-positive durations do not persist", function()
     assert(service:GetRemaining("D") == 0)
 end)
 
+print(string.format("PUBLIC_RESULT %d %d", passed, failed))
+if failed > 0 then
+    error(string.format("T01 public tests failed: %d", failed), 0)
+end
 print("T01 public tests passed")

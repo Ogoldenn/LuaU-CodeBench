@@ -1,4 +1,4 @@
-# Scoring — T01 v0.1.0
+# Scoring — Local Luau CLI Tasks (`T01_Cooldown`, `T02_Inventory`)
 
 Primary score (100 points):
 
@@ -19,3 +19,12 @@ Telemetry reported alongside score:
 - human intervention flag.
 
 A run must not receive an official score if the private evaluator is unavailable or the run stopped because of a provider/runner infrastructure failure.
+
+Both `run-model` and `evaluate` save `result.json` together with `hidden.log`, `invariants.log`, `public.log`, and `static.log` under `runs/<TASK>/<label>/<run-id>/` (ignored by Git). Use `--no-save` with `evaluate` only for dry runs.
+
+## T03 (`T03_ServerAuthority`) — Roblox Studio runtime
+
+See [T03 Roblox Studio Protocol](T03_ROBLOX_STUDIO_PROTOCOL.md). T03 uses:
+- **Base score (100 points):** `R01`–`R10` real Roblox Studio runtime checks (10 points each).
+- **Optional bonuses (+20 max, reported separately):** `B01` ForceField (`+10`), `B02` Start/Stop lifecycle (`+10`).
+- **Mock pre-check (`t03-mock`):** isolated sanity check only (`studio_verified: false`); never counted as an official Studio score.

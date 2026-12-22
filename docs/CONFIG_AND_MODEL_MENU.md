@@ -21,24 +21,34 @@ The API key is stored as plaintext in `.env`; keep the file private. `.gitignore
 
 ## Interactive CLI
 
+Launch the interactive menu (zero arguments works too):
+
 ```powershell
-python tools/luaubench.py menu
+.\bench.ps1
+# or directly:
+py .\tools\luaubench.py
 ```
 
-Menu actions:
+Menu sections:
 
-1. Configure API settings in `.env`.
-2. Call `GET <base-url>/models` and choose a model, or type the exact ID if listing is unavailable.
-3. Check basic completion and tool calling.
-4. Run T01.
+- **Workspace & Local Evaluation:** Doctor, Prepare workspace (`T01`/`T02`/`T03`), Evaluate workspace (`T01`/`T02` with clean scorecard), View saved runs & scores.
+- **T03 — Roblox Studio Workflow:** Local mock pre-check (`NOT Roblox Studio`), Record verified Roblox Studio runtime checklist (`+bonuses`).
+- **Direct API Model Runner:** Configure API (`.env`), List/select model, Check API + tool calling, Run API model benchmark (`T01`/`T02`).
 
 ## Scriptable commands
 
 ```powershell
-python tools/luaubench.py list-models
-python tools/luaubench.py select-model
-python tools/luaubench.py check-api
-python tools/luaubench.py run-model T01_Cooldown
+.\bench.ps1 doctor
+.\bench.ps1 tasks
+.\bench.ps1 runs
+.\bench.ps1 evaluate T01_Cooldown <workspace-path> --summary
+.\bench.ps1 evaluate T02_Inventory <workspace-path> --summary
+.\bench.ps1 t03-mock <workspace-path> --summary
+.\bench.ps1 t03-studio
+.\bench.ps1 list-models
+.\bench.ps1 select-model
+.\bench.ps1 check-api
+.\bench.ps1 run-model T01_Cooldown
 ```
 
 CLI flags override `.env`; shell environment variables take precedence over values loaded from `.env`.

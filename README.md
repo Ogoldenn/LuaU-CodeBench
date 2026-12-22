@@ -1,4 +1,4 @@
-# Luau CodeBench v0.3.0
+# Luau CodeBench v0.3.2
 
 A reproducible benchmark for evaluating AI coding models on Luau tasks.
 
@@ -17,16 +17,22 @@ The direct-model track uses any OpenAI-compatible Chat Completions API with tool
 5. Run:
 
 ```powershell
-python tools/luaubench.py doctor
-python tools/luaubench.py menu
+.\bench.ps1                # Interactive CLI menu
+.\bench.ps1 doctor         # Check Python, Luau CLI, and tasks
+.\bench.ps1 tasks          # List tasks and evaluator modes
+.\bench.ps1 runs           # Show saved runs and scores
 ```
 
 Once configured, scriptable commands are also available:
 
 ```powershell
-python tools/luaubench.py list-models
-python tools/luaubench.py check-api
-python tools/luaubench.py run-model T01_Cooldown
+.\bench.ps1 evaluate T01_Cooldown <workspace-path> --summary
+.\bench.ps1 evaluate T02_Inventory <workspace-path> --summary
+.\bench.ps1 t03-mock <workspace-path> --summary
+.\bench.ps1 t03-studio
+.\bench.ps1 list-models
+.\bench.ps1 check-api
+.\bench.ps1 run-model T01_Cooldown
 ```
 
 The model catalog endpoint (`GET /models`) is optional. If your gateway does not expose it, type the exact model ID manually.
@@ -52,7 +58,7 @@ Never commit `.env`. Do not paste API keys into issues, logs, or pull requests.
 
 Public task material lives in `tasks/<TASK>/public/`. Official hidden tests are distributed separately to the benchmark maintainer and live locally under `private-evaluator/tasks/<TASK>/HiddenTests.lua`. Hidden tests are not included in this public repository to reduce test leakage.
 
-Current scope: T01 is the calibrated standalone Luau task. T02 and T03 are fixtures/prototypes; do not treat them as fully validated runtime benchmarks yet.
+Current scope: `T01_Cooldown` and `T02_Inventory` are supported by the unified local Luau CLI runner and evaluator. `T03_ServerAuthority` is a Roblox Studio runtime task: use `t03-mock` only for an isolated local pre-check (`studio_verified: false`), and `t03-studio` to record verified Roblox Studio results (see [T03 Roblox Studio Protocol](docs/T03_ROBLOX_STUDIO_PROTOCOL.md)).
 
 ## Benchmark tracks
 
@@ -61,7 +67,7 @@ Current scope: T01 is the calibrated standalone Luau task. T02 and T03 are fixtu
 
 ## Output
 
-A local run creates `runs/<TASK>/<provider-label>/<run-id>/` containing `run.json`, `transcript.jsonl`, `result.json` and the model workspace. Run outputs are ignored by Git by default.
+A local `run-model` run creates `runs/<TASK>/<provider-label>/<run-id>/` containing `run.json`, `transcript.jsonl`, `result.json`, `hidden.log`, `invariants.log`, `public.log`, `static.log` and the model workspace. `evaluate` automatically saves `result.json` and the four `.log` files under `runs/<TASK>/<label>/<run-id>/` (unless `--no-save` is passed). Run outputs are ignored by Git by default.
 
 ## Reproducibility
 
